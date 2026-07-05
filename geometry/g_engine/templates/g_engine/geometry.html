@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>geometry_engnine_V5.0</title>
+    <style>
+        *{
+            background-color: bisque;
+        }
+        .main{
+            background: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .calc{
+            border: 1px solid black;
+            background-color: rgb(226, 210, 190);
+            border-radius: 10%;
+            width: 400px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        .solution{
+            background-color: greenyellow;
+            color: rgb(103, 20, 212);
+            text-align: center;
+            border: 1px solid brown;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+        .solution h1{
+            background: none;
+            text-transform: capitalize;
+        }
+        .back{
+            background: none;
+        }
+        .back button{
+            width: 150%;
+            height: 150%;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        input{
+            border: 1px solid gray;
+            background-color: aliceblue;
+            border-radius: 20px;
+            height: 20px;
+            text-align: center;
+            color: brown;
+            margin-bottom: 12px;
+        }
+        .dimensions label{
+            padding-left: 15px;
+            margin-bottom: 5px;
+        }
+        h3{
+            color: cadetblue;
+            text-decoration: underline;
+        }
+        h2{
+            color: blue;
+            text-transform: uppercase;
+        }
+        .dimensions{
+            padding-bottom: 20px;
+        }
+        .dims{
+            border: 1px solid black;
+            margin-bottom: 20px;
+            padding-left: 20px ;
+            padding-right: 20px;
+            border-radius: 20px;
+            box-shadow: 5px 5px 5px gray;
+            width: fit-content;
+            height: fit-content;
+        }
+        .dims label{
+            text-transform: uppercase;
+            color: rgb(50, 70, 87);
+        }
+        form{
+            width: fit-content;
+            height: fit-content;
+            background: none;
+        }
+        .parameters{
+            background: none;
+            text-align: center;
+            height: 60px;
+            margin-top: 40px;
+        }
+        .parameters select, option{
+            background-color: rgb(204, 201, 173);
+            height: 30px;
+            border-radius: 7px;
+            box-shadow: 5px 5px 5px rgb(255, 153, 0);
+            color: brown;
+        }
+        .parameters button{
+            background-color: greenyellow;
+            margin-left: 50px;
+            border: 1px solid red;
+            border-radius: 7px;
+            height: 30px;
+            width: 90px;
+        }
+        .shape{
+            background-color: bisque;
+            border: 1px solid black;
+            border-radius: 20px;
+            height: fit-content;
+            width: 190px;
+            padding-left: 13px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+        .shape button{
+            margin-top: 20px;
+            height: 30px;
+            width: 70px;
+            border: 1px solid black;
+            border-radius: 7px;
+        }
+        .shape option,select{
+            height: 26px;
+            width: 120px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="main">
+        <h2>SuperCalculator - geometry engine v5.0 <br> By BigC</h2>
+    <div class="calc">
+    {% if solution  %}
+        <div class="solution">
+            <h1>{{parameter}} of your {{shapex}} is {{solution}} units</h1>
+        </div>
+
+        <div class="back">
+            <a href="/"><button>new shape</button></a>
+        </div>
+
+    
+
+    {% elif dimensions and parameters %}
+        <form action="/" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="shape" value="{{shapex}}">
+            
+            <div class="dims">
+            <h3>Dimensions for {{shapex|title}}</h3>
+                <div class="dimensions">
+                    {% for dim in dimensions %}
+                    <label for="{{dim}}">{{dim|title}}:</label> <br>
+                    <input type="number" step="any" name="dim_{{dim}}" placeholder="{{dim}}"> <br>
+                    {% endfor %}
+                </div>
+            </div>
+
+            
+
+            <div class="parameters">
+                <select name="par" id="parameters">
+            {% for par in parameters %}
+                    <option value="{{par}}">{{par}}</option>
+            {% endfor %}
+                </select>
+                <button type="submit">calculate</button>
+            </div>
+            
+            
+        </form>
+
+    {% elif not dimensions and not solution %}
+        <form action="/" method="POST">
+            {% csrf_token %}
+            <div class="shape">
+                <select name="shape" id="shape">
+                    <option value="circle">circle</option>
+                    <option value="triangle">triangle</option>
+                    <option value="square">square</option>
+                    <option value="rectangle">rectangle</option>
+                    <option value="semiCircle">semiCircle</option>
+                    <option value="cube">cube</option>
+                    <option value="cuboid">cuboid</option>
+                    <option value="sphere">sphere</option>
+                    <option value="hemisphere">hemisphere</option>
+                    <option value="pyramid">pyramid</option>
+                </select> <br>
+            
+
+            <button type="submit">select</button>
+            </div>
+
+        </form>
+
+    {% endif %}
+
+    
+    </div>
+    </div>
+</body>
+</html>
